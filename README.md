@@ -25,4 +25,4 @@ formulário de contato, impressão do relatório e PDF da NFS-e gerado no navega
 ## Publicar na Vercel
 1. Na Vercel: Add New > Project > importe este repositório. Framework: Other. Não precisa de comando de build.
 2. Em Settings > Environment Variables, crie CALC_API_URL (endereço da calculadora na VPS, terminando em /api) e CALC_API_TOKEN (o mesmo token do Caddy/Traefik).
-3. Para guardar os contatos: SUPABASE_URL e SUPABASE_SERVICE_KEY (tabela "leads"), ou LEAD_WEBHOOK_URL.
+3. Para guardar os contatos (projeto Supabase "reforma-na-conta", tabela "leads", criado em 26/12/2026): SUPABASE_URL = https://obwmxxjwfmhxmkitstxe.supabase.co e SUPABASE_SERVICE_KEY = a chave secreta (service_role ou secret) em Supabase > Project Settings > API Keys. Essa chave nunca vai no código nem no chat.
