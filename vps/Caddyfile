@@ -1,0 +1,18 @@
+# Troque calc.SEUDOMINIO.com.br pelo subdomínio que aponta para a VPS.
+# Troque TROQUE_ESTE_TOKEN por um texto longo e aleatório (o mesmo vai na Vercel, em CALC_API_TOKEN).
+calc.SEUDOMINIO.com.br {
+	@liberado {
+		method POST
+		path /api/calculadora/observabilidade/regime-geral
+		header X-Token TROQUE_ESTE_TOKEN
+	}
+	handle @liberado {
+		request_body {
+			max_size 20KB
+		}
+		reverse_proxy 127.0.0.1:8080
+	}
+	handle {
+		respond 404
+	}
+}

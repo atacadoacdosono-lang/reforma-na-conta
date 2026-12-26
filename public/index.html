@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reforma na Conta · Simulador grátis de CBS e IBS</title>
+<meta name="description" content="Simule em um minuto quanto de CBS e IBS a sua venda vai ter com a Reforma Tributária, e gere o PDF da sua NFS-e de graça.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca">Reforma na Conta</div>
+  <nav class="abas" role="tablist">
+    <button role="tab" aria-selected="true" data-aba="simulador">Simulador CBS e IBS</button>
+    <button role="tab" aria-selected="false" data-aba="danfse">PDF da NFS-e</button>
+  </nav>
+</header>
+
+<main>
+  <p class="aviso"><strong>Simulação educativa.</strong> Não substitui o seu contador nem o cálculo do sistema que emite a nota. As regras da reforma estão em transição. Ferramenta independente, sem ligação com a Receita Federal.</p>
+
+  <section id="aba-simulador" class="aba ativa">
+    <h1>Quanto de CBS e IBS a sua venda vai ter?</h1>
+    <p class="sub">Busque o que você vende pelo nome. A gente encontra os códigos fiscais e faz a conta.</p>
+
+    <form id="form-sim" autocomplete="off">
+      <fieldset>
+        <legend>1. O que você vende</legend>
+        <div class="linha">
+          <label><input type="radio" name="tipo" value="p" checked> Produto</label>
+          <label><input type="radio" name="tipo" value="s"> Serviço</label>
+        </div>
+        <label class="campo">Nome ou código
+          <input id="busca" type="search" placeholder="Ex.: colchão, arroz, consultoria" required>
+        </label>
+        <ul id="sugestoes" class="sugestoes" hidden></ul>
+        <p id="item-escolhido" class="escolhido" hidden></p>
+      </fieldset>
+
+      <fieldset id="bloco-trat" hidden>
+        <legend>2. Como esse item é tributado</legend>
+        <p class="dica">Se você não sabe, deixe a primeira opção. As outras são tratamentos especiais previstos na lei para esse item.</p>
+        <div id="tratamentos"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. A venda</legend>
+        <label class="campo">Valor da venda (R$)
+          <input id="valor" type="text" inputmode="decimal" placeholder="1.000,00" required>
+        </label>
+        <div class="duas">
+          <label class="campo">Estado
+            <select id="uf" required><option value="">Escolha</option></select>
+          </label>
+          <label class="campo">Cidade
+            <select id="municipio" required disabled><option value="">Escolha o estado</option></select>
+          </label>
+        </div>
+        <details class="aliq">
+          <summary>Alíquotas estimadas do regime completo (2033)</summary>
+          <p class="dica">As alíquotas definitivas ainda vão ser fixadas pelo Senado, estados e municípios. Estes números são só uma estimativa para simular, e você pode mudar.</p>
+          <div class="tres">
+            <label class="campo">CBS (%) <input id="a-cbs" type="text" inputmode="decimal" value="8,8"></label>
+            <label class="campo">IBS estadual (%) <input id="a-uf" type="text" inputmode="decimal" value="10,0"></label>
+            <label class="campo">IBS municipal (%) <input id="a-mun" type="text" inputmode="decimal" value="7,7"></label>
+          </div>
+        </details>
+      </fieldset>
+
+      <button type="submit" class="primario" id="btn-sim">Simular</button>
+      <p id="erro-sim" class="erro" hidden></p>
+    </form>
+
+    <div id="resultado" hidden></div>
+  </section>
+
+  <section id="aba-danfse" class="aba">
+    <h1>Gere o PDF da sua NFS-e de graça</h1>
+    <p class="sub">Envie o arquivo XML da nota. O PDF é feito aqui no seu navegador: o arquivo não sai do seu computador.</p>
+    <div class="caixa">
+      <label class="campo">Arquivo XML da NFS-e
+        <input id="xml" type="file" accept=".xml,text/xml,application/xml">
+      </label>
+      <div class="linha">
+        <label class="campo">Situação da nota
+          <select id="stc"><option value="0">Válida</option><option value="1">Substituída</option><option value="2">Cancelada</option></select>
+        </label>
+        <label><input id="canhoto" type="checkbox" checked> Incluir canhoto</label>
+      </div>
+      <button class="primario" id="btn-pdf" type="button">Gerar PDF</button>
+      <button class="secundario" id="btn-exemplo" type="button">Testar com uma nota de exemplo</button>
+      <p id="status-pdf" class="dica"></p>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg-lead">
+  <form id="form-lead" method="dialog">
+    <h2>Receba o relatório completo</h2>
+    <p class="dica">Com o detalhe do cálculo e a regra por trás. Mandamos também para o seu e-mail.</p>
+    <label class="campo">Nome <input name="nome" required maxlength="80"></label>
+    <label class="campo">E-mail <input name="email" type="email" required maxlength="120"></label>
+    <label class="campo">WhatsApp (opcional) <input name="whatsapp" inputmode="tel" maxlength="20"></label>
+    <div class="duas">
+      <label class="campo">Você é
+        <select name="perfil"><option value="empresario">Empresário</option><option value="contador">Contador</option><option value="outro">Outro</option></select>
+      </label>
+      <label class="campo">Regime da empresa
+        <select name="regime"><option value="simples">Simples Nacional</option><option value="mei">MEI</option><option value="presumido">Lucro Presumido</option><option value="real">Lucro Real</option><option value="nao_sei">Não sei</option></select>
+      </label>
+    </div>
+    <label class="campo">Faturamento por ano
+      <select name="faixa"><option value="nao_informar">Prefiro não dizer</option><option value="ate_81k">Até R$ 81 mil</option><option value="ate_360k">Até R$ 360 mil</option><option value="ate_4_8m">Até R$ 4,8 milhões</option><option value="acima_4_8m">Acima de R$ 4,8 milhões</option></select>
+    </label>
+    <input name="site" class="isca" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="check"><input name="aceita_marketing" type="checkbox"> Quero receber dicas e novidades sobre a reforma por e-mail ou WhatsApp.</label>
+    <p class="dica">Usamos seus dados só para enviar o relatório e, se você marcar acima, as dicas. Veja a <a href="/privacidade.html" target="_blank">política de privacidade</a>.</p>
+    <div class="linha">
+      <button class="primario" value="ok">Receber relatório</button>
+      <button class="secundario" value="cancel" formnovalidate>Agora não</button>
+    </div>
+    <p id="erro-lead" class="erro" hidden></p>
+  </form>
+</dialog>
+
+<footer>
+  <p>Reforma na Conta é uma ferramenta independente. Usa o motor de cálculo de código aberto publicado pela Receita Federal do Brasil (licença MIT). <a href="/creditos.html">Créditos e licença</a> · <a href="/privacidade.html">Privacidade</a></p>
+  <p id="versao-db" class="dica"></p>
+</footer>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

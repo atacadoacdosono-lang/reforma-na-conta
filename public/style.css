@@ -1,0 +1,55 @@
+:root{--fundo:#f6f7f9;--cartao:#fff;--texto:#1d2330;--suave:#5b6474;--linha:#dde1e8;--marca:#0f6b4f;--marca2:#e7f3ee;--erro:#b42318;--alerta:#fff7e6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto)}
+.topo{background:var(--cartao);border-bottom:1px solid var(--linha);padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.marca{font-weight:700;font-size:1.15rem;color:var(--marca)}
+.abas{display:flex;gap:6px}
+.abas button{border:1px solid var(--linha);background:var(--cartao);padding:8px 12px;border-radius:999px;cursor:pointer;font:inherit}
+.abas button[aria-selected=true]{background:var(--marca);color:#fff;border-color:var(--marca)}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;line-height:1.25;margin:16px 0 4px}
+h2{margin:0 0 8px}
+.sub{color:var(--suave);margin:0 0 16px}
+.aviso{background:var(--alerta);border:1px solid #f3d9a4;border-radius:10px;padding:10px 12px;font-size:.92rem}
+.aba{display:none}.aba.ativa{display:block}
+fieldset,.caixa{background:var(--cartao);border:1px solid var(--linha);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+legend{font-weight:600;padding:0 4px}
+.campo{display:block;margin:8px 0;font-size:.95rem}
+.campo input,.campo select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--linha);border-radius:8px;font:inherit;background:#fff}
+.linha{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:560px){.duas,.tres{grid-template-columns:1fr}}
+.dica{color:var(--suave);font-size:.9rem;margin:6px 0}
+.erro{color:var(--erro);font-weight:500}
+.sugestoes{list-style:none;margin:0;padding:0;border:1px solid var(--linha);border-radius:8px;max-height:280px;overflow:auto}
+.sugestoes li{padding:8px 10px;border-bottom:1px solid var(--linha);cursor:pointer;font-size:.92rem}
+.sugestoes li:hover,.sugestoes li:focus{background:var(--marca2);outline:none}
+.sugestoes code,.escolhido code{font-size:.85rem;color:var(--suave)}
+.escolhido{background:var(--marca2);border-radius:8px;padding:8px 10px;font-size:.92rem}
+.opcao{display:block;border:1px solid var(--linha);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;font-size:.92rem}
+.opcao input{margin-right:6px}
+.opcao .red{display:inline-block;background:var(--marca2);color:var(--marca);border-radius:6px;padding:0 6px;margin-left:4px;font-size:.82rem;font-weight:600}
+button.primario{background:var(--marca);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+button.secundario{background:transparent;border:1px solid var(--linha);border-radius:10px;padding:11px 16px;font:inherit;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+details.aliq{margin-top:8px}details.aliq summary{cursor:pointer;color:var(--marca);font-weight:500}
+#resultado{background:var(--cartao);border:1px solid var(--linha);border-radius:12px;padding:16px;margin-top:8px}
+.cenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+@media (max-width:560px){.cenarios{grid-template-columns:1fr}}
+.cen{border:1px solid var(--linha);border-radius:10px;padding:10px}
+.cen .ano{font-weight:600}.cen .valor{font-size:1.4rem;font-weight:700;color:var(--marca)}
+.cen .det{font-size:.85rem;color:var(--suave)}
+.memoria{font-size:.9rem;color:var(--suave);border-left:3px solid var(--marca2);padding-left:10px}
+.isca{position:absolute;left:-9999px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:.92rem;margin:10px 0}
+dialog{border:0;border-radius:14px;max-width:520px;width:calc(100% - 24px);padding:18px}
+dialog::backdrop{background:rgba(15,20,30,.45)}
+footer{max-width:760px;margin:24px auto;padding:0 16px;font-size:.85rem;color:var(--suave)}
+footer a{color:var(--marca)}
+.so-impressao{display:none}
+@media print{
+  .topo,footer,#form-sim,.aviso,#btn-relatorio,.nao-imprimir{display:none!important}
+  body{background:#fff}#resultado{border:0}
+  .so-impressao{display:block}
+}

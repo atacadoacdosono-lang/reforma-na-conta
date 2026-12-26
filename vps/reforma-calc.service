@@ -1,0 +1,18 @@
+[Unit]
+Description=Calculadora CBS/IBS (regime geral) - Reforma na Conta
+After=network.target
+
+[Service]
+User=reforma
+WorkingDirectory=/opt/reforma-calc
+ExecStart=/usr/bin/java -Xmx384m -XX:+UseSerialGC -Dspring.profiles.active=offline -Dserver.address=127.0.0.1 -Dserver.port=8080 -jar /opt/reforma-calc/api-regime-geral.jar
+Restart=on-failure
+MemoryMax=600M
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/reforma-calc
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

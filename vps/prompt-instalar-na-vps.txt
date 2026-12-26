@@ -1,0 +1,20 @@
+Instale a calculadora de CBS/IBS da Reforma na Conta nesta VPS. Antes de cada passo que instala pacote, cria usuário ou mexe em firewall, me mostre o comando e espere eu dizer "ok".
+
+Contexto: é a API "calculadora-rtc-regime-regular" da Receita Federal (licença MIT, https://github.com/ReceitaFederal/calculadora-rtc-regime-regular). Ela roda offline com um banco SQLite. Só a página na Vercel vai chamar esta API, por um subdomínio com HTTPS e um token.
+
+Limites desta VPS: 1 CPU, 4 GB de RAM, pouco disco livre (uns 8 GB). Não pare nem mexa nos agentes que já rodam aqui. A API não pode passar de 600 MB de RAM.
+
+Passos:
+1. Mostre: versão do Ubuntu (lsb_release -a), RAM livre (free -m), disco livre (df -h /), e se as portas 80, 443 e 8080 estão em uso (ss -ltnp).
+2. Instale o Java 25 (pacote openjdk-25-jdk-headless). Se o Ubuntu não tiver esse pacote, pare e me diga.
+3. Crie o usuário de sistema "reforma" sem login e a pasta /opt/reforma-calc dono "reforma".
+4. Clone o repositório numa pasta temporária, gere o banco e o JAR:
+   mkdir -p calculadora/db
+   ./mvnw flyway:migrate -Dflyway.configFiles=./flyway/flyway-pro.conf --batch-mode --errors
+   ./mvnw -DskipTests clean package
+   Copie target/api-regime-geral.jar e calculadora/db/calculadora-pro.db para /opt/reforma-calc (o banco em /opt/reforma-calc/calculadora/db/). Depois apague a pasta temporária e o cache ~/.m2 para liberar disco.
+5. Instale o serviço systemd com o arquivo reforma-calc.service que vou te passar, ative e inicie. Teste: curl -s localhost:8080/api/calculadora/dados-abertos/versao deve responder com "versaoApp".
+6. HTTPS: se já existe um proxy na VPS (Nginx, Caddy, Traefik ou o painel da Hostinger), use o mesmo e só crie o subdomínio. Se não existe, instale o Caddy e use o Caddyfile que vou te passar. Só a rota POST /api/calculadora/observabilidade/regime-geral com o cabeçalho X-Token certo pode passar; o resto responde 404. A porta 8080 não pode ficar aberta para a internet.
+7. Me diga o endereço final (https://calc.SEUDOMINIO.com.br/api) e a memória que o serviço está usando (systemctl status reforma-calc).
+
+Atualizar quando a Receita publicar versão nova: repetir o passo 4 e reiniciar o serviço.

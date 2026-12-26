@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NFSe versao="1.01" xmlns="http://www.sped.fazenda.gov.br/nfse">
+ <infNFSe Id="NFS35503082200000000000000000000000000000000000001">
+  <xLocEmi>São Paulo</xLocEmi><xLocPrestacao>São Paulo</xLocPrestacao>
+  <nNFSe>123</nNFSe><cLocIncid>3550308</cLocIncid><xLocIncid>São Paulo</xLocIncid>
+  <xTribNac>Consultoria em gestão empresarial</xTribNac><ambGer>2</ambGer><cStat>100</cStat>
+  <dhProc>2026-12-20T10:00:00-03:00</dhProc>
+  <emit><CNPJ>00000000000191</CNPJ><xNome>EMPRESA EXEMPLO LTDA</xNome>
+   <enderNac><xLgr>Rua Exemplo</xLgr><nro>100</nro><xBairro>Centro</xBairro><cMun>3550308</cMun><UF>SP</UF><CEP>01001000</CEP></enderNac></emit>
+  <valores><vBC>1000.00</vBC><pAliqAplic>2.00</pAliqAplic><vISSQN>20.00</vISSQN><vLiq>980.00</vLiq></valores>
+  <DPS versao="1.01"><infDPS Id="DPS355030820000000000000191000010000000000000123">
+   <tpAmb>2</tpAmb><dhEmi>2026-12-20T09:59:00-03:00</dhEmi><serie>1</serie><nDPS>123</nDPS><dCompet>2026-12-20</dCompet><tpEmit>1</tpEmit><cLocEmi>3550308</cLocEmi>
+   <prest><CNPJ>00000000000191</CNPJ><regTrib><opSimpNac>1</opSimpNac><regEspTrib>0</regEspTrib></regTrib></prest>
+   <toma><CPF>00000000000</CPF><xNome>CLIENTE EXEMPLO</xNome></toma>
+   <serv><locPrest><cLocPrestacao>3550308</cLocPrestacao></locPrest><cServ><cTribNac>170101</cTribNac><xDescServ>Consultoria em gestão (exemplo fictício)</xDescServ><cNBS>113011000</cNBS></cServ></serv>
+   <valores><vServPrest><vServ>1000.00</vServ></vServPrest><trib><tribMun><tribISSQN>1</tribISSQN><pAliq>2.00</pAliq><tpRetISSQN>1</tpRetISSQN></tribMun><totTrib><indTotTrib>0</indTotTrib></totTrib></trib></valores>
+  </infDPS></DPS>
+ </infNFSe>
+</NFSe>
